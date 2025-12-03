@@ -156,6 +156,6 @@ namespace OpenGL::Resources
     void Texture::UpdateTexture(uint8_t* data, uint32_t width, uint32_t height)
     {
         glBindTexture(GL_TEXTURE_2D, m_info.Id);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, data);
     }
 }
