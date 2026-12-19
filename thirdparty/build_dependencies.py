@@ -3,6 +3,7 @@ import os
 import re
 import subprocess
 import shutil
+import sys
 
 from zipfile import ZipFile
 
@@ -108,6 +109,7 @@ def main():
     except Exception as e:
         print(f"An error occurred: {e}")
         delete_libs_folders()
+        sys.exit(1)
 
     finally:
         delete_temp_folder()
