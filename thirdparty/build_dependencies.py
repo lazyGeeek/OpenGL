@@ -47,7 +47,9 @@ def glew_build():
         
         glew_cmake_config_args = ['-B' + glew_build_dir,
                                   '-DBUILD_UTILS=OFF',
-                                  '-DBUILD_SHARED_LIBS=ON']
+                                  '-DBUILD_SHARED_LIBS=ON',
+                                  # GLEW 2.2.0 asks for CMake 2.8, which CMake 4 refuses.
+                                  '-DCMAKE_POLICY_VERSION_MINIMUM=3.5']
         glew_cmake_build_args = []
         if os.name == 'nt':
             glew_cmake_build_args.append('--config Release')

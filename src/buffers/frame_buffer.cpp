@@ -24,7 +24,7 @@ namespace OpenGL::Buffers
 
     FrameBuffer::~FrameBuffer()
     {
-        glDeleteBuffers(1, &m_bufferId);
+        glDeleteFramebuffers(1, &m_bufferId);
         glDeleteTextures(1, &m_renderTextureId);
         glDeleteRenderbuffers(1, &m_depthStencilBufferId);
     }

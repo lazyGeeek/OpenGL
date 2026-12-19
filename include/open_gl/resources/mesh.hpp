@@ -53,7 +53,9 @@ namespace OpenGL::Resources
 
         Buffers::VertexArray                          m_vertexArray;
         std::shared_ptr<Buffers::VertexBuffer<float>> m_vertexBuffer = nullptr;
-        std::unique_ptr<Buffers::IndexBuffer>         m_indexBuffer  = nullptr;
+        // No "= nullptr": in C++23 it would instantiate the deleter here, where
+        // IndexBuffer is incomplete. A unique_ptr starts out empty anyway.
+        std::unique_ptr<Buffers::IndexBuffer>         m_indexBuffer;
     };
 }
 
